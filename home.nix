@@ -190,7 +190,7 @@ in
   home.packages = with pkgs; [
     prismlauncher
     obsidian
-    thunar
+    nemo
     t3codeWithFixedCodex
     fixedCodex
     gh
@@ -201,6 +201,12 @@ in
   ];
 
   programs.kitty.enable = true;
+
+  # Keep application-managed associations and only set the folder handler.
+  home.activation.setDefaultFileManager =
+    lib.hm.dag.entryAfter [ "installPackages" ] ''
+      run ${pkgs.xdg-utils}/bin/xdg-mime default nemo.desktop inode/directory
+    '';
 
   programs.zen-browser = {
     enable = true;
