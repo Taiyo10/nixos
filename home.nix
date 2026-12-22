@@ -190,7 +190,11 @@ in
   home.packages = with pkgs; [
     prismlauncher
     obsidian
-    nemo
+    (nemo-with-extensions.override {
+      useDefaultExtensions = false;
+      extensions = [ nemo-fileroller ];
+    })
+    file-roller
     t3codeWithFixedCodex
     fixedCodex
     gh
